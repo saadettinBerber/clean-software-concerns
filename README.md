@@ -1,33 +1,41 @@
 # clean-software-concerns
 
-**Yazılım kaygılarını Clean Code'a dayanan sabit bir katalogla, her projede aynı biçimde tutmak için katalog ve kurallar.**
+**Yazılım kaygılarını her projede aynı başlıklarla tutmak için Clean Code'a dayanan bir katalog ve kurallar.**
 
-Bir projenin kaygıları kitaptan her seferinde yeniden çıkarılmaz. Katalog bir kez yazılır; projede yalnız doldurulur. Projeye özgü düğümler eklenebilir, ama kataloğun ana başlıklarının dışına çıkmaz.
+Katalog bir kez yazılır; her projede yalnız doldurulur. Projeye özgü düğümler eklenebilir, ama kataloğun ana başlıklarının dışına çıkılmaz.
 
 ## Ne var?
 
-- `catalog/`: Kaygı kataloğunun md düğümleri. Bu repo yalnız md tutar; kod yok.
-- `rules.md`: Bir projenin kaygılarını katalog başlıklarına göre ağaç olarak kurmanın, doğrulamanın ve güncel tutmanın kuralları.
-- `catalog/html/`: `kb` ile üretilen Notion stilinde sayfalar ve internetsiz düğüm grafiği (`graph.html`). Git'te izlenmez, elle düzenlenmez.
+- `catalog/`: Kaygı kataloğunun md düğümleri. Repo yalnız md tutar; kod yok.
+- `rules.md`: Bir projenin kaygı ağacını kurma, doğrulama ve güncel tutma kuralları.
+- `AGENTS.md`: Bu repoda çalışan ajanlar için kurallar.
+- `decision.md`: Açık işler.
+
+## Kurulum
+
+1. [knowledge-bank](https://github.com/saadettinBerber/knowledge-bank#kurulum) içindeki adımlarla `kb` aracını kur.
+2. Repoyu indir ve kataloğu `catalog` adıyla banka olarak bağla:
+
+   ```bash
+   git clone https://github.com/saadettinBerber/clean-software-concerns.git
+   mkdir -p ~/.local/share/knowledge-bank
+   ln -s "$PWD/clean-software-concerns/catalog" ~/.local/share/knowledge-bank/catalog
+   ```
 
 ## Kullanım
 
-Sayfaları, grafiği ve sorguları [knowledge-bank](https://github.com/saadettinBerber/knowledge-bank) reposundaki `kb` aracı üretir. Araç bir kez kurulur, katalog bir kez banka olarak bağlanır:
+Her dizinden:
 
 ```bash
-cargo install --path ~/Desktop/7-dev-workflow/knowledge-bank/crates/cli --locked
-mkdir -p ~/.local/share/knowledge-bank
-ln -s ~/Desktop/7-dev-workflow/clean-software-concerns/catalog ~/.local/share/knowledge-bank/catalog
+kb catalog top                         # en çok dayanılan başlıklar
+kb catalog dependents error-handling   # bu başlığa dayananlar
+kb catalog render                      # catalog/html/ yeniden üretilir
 ```
 
-Sonra herhangi bir dizinden:
+`catalog/html/` git'te izlenmez ve elle düzenlenmez.
 
-```bash
-kb catalog render                      # html/ yeniden üretilir
-kb catalog dependents error-handling   # bu düğüme dayananlar
-kb catalog missing                     # adı geçen ama yazılmamış düğümler
-```
+Bir projenin kaygıları ayrı bir bankadır; `rules.md`'ye göre kurulur ve aynı komutlarla sorgulanır. Bankanın `index.md`'si `x-repo` ile kod deposunu gösterirse `render` kod yollarının ve test adlarının hâlâ var olduğunu denetler, `kb <banka> stale` da kodu değişen düğümleri bulur.
 
-Bir projenin kaygıları da aynı biçimde bir bankadır (`kb <banka> render`). Bankanın `index.md` dosyası `x-repo` ile kaynak depoyu gösterirse `render`, kod yollarının ve test adlarının orada hâlâ bulunduğunu da denetler.
+## Lisans
 
-Gerekenler: `kb` ve `notion-page`.
+MIT
