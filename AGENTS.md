@@ -2,7 +2,7 @@
 
 Bu repo yalnız md düğümleri tutar; kod eklenmez. Düğümleri `catalog/` altında doğrudan md olarak yaz.
 
-- Sorgu ve HTML için `kb` kullan (kaynak: `~/Desktop/7-dev-workflow/knowledge-bank`). Banka adı `catalog`.
+- Sorgu ve HTML için `kb` kullan (kaynak: [knowledge-bank](https://github.com/saadettinBerber/knowledge-bank)). Banka adı `catalog`.
 - Komutları `kb tools` anlatır; `--json` ile çalıştır. Bilgi ararken `kb catalog top` ve `kb catalog search <metin>` ile başla.
 - Düğümü değiştirmeden önce etkisine bak: `kb catalog dependents <id>`; id, `.md` olmadan yoldur.
 - Değiştirdikten sonra `kb catalog render` çalıştır. `catalog/html/` üretilir, elle düzenlenmez.
